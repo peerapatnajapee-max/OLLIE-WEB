@@ -1,16 +1,14 @@
-{ 
+{
   "name": "ollie-web-blue-ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "OLLIE WEB Authentication System",
-  "scripts": {
-    "start": "node server.js"
-  },
+  "description": "OLLIE WEB - Blue Glass UI with PostgreSQL authentication",
+  "scripts": { "start": "node server.js" },
   "dependencies": {
-    "express": "^5.1.0",
     "bcryptjs": "^3.0.2",
-    "jsonwebtoken": "^9.0.2",
     "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
     "pg": "^8.16.3"
   }
 }

@@ -1,59 +1,31 @@
-async function loadDashboard() {
-  const statusEl = document.getElementById("status");
-  const versionEl = document.getElementById("version");
-  const productsEl = document.getElementById("products");
-  const countEl = document.getElementById("product-count");
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-
+const $ = (selector) => document.querySelector(selector);
+const toast = (message) => { const el = $('#toast'); if (!el) return; el.textContent = message; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3000); };
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadProducts() {
+  const grid = $('#product-grid'); if (!grid) return;
   try {
-    const [statusResponse, productsResponse] = await Promise.all([
-      fetch("/api/status"),
-      fetch("/api/products")
-    ]);
-
-    if (!statusResponse.ok || !productsResponse.ok) {
-      throw new Error("API response error");
-    }
-
-    const statusData = await statusResponse.json();
-    const productData = await productsResponse.json();
-
-    statusEl.textContent = statusData.status.toUpperCase();
-    versionEl.textContent = `API version ${statusData.version} · Connected`;
-    countEl.textContent = String(productData.products.length);
-
-    productsEl.replaceChildren();
-    productData.products.forEach((product) => {
-      const item = document.createElement("article");
-      item.className = "product-item";
-
-      const name = document.createElement("div");
-      name.className = "product-name";
-      name.textContent = product.name;
-
-      const description = document.createElement("div");
-      description.className = "product-description";
-      description.textContent = product.description;
-
-      const price = document.createElement("div");
-      price.className = "product-price";
-      price.textContent = `฿${Number(product.price).toLocaleString("th-TH")} `;
-      const unit = document.createElement("small");
-      unit.textContent = "THB";
-      price.appendChild(unit);
-
-      item.append(name, description, price);
-      productsEl.appendChild(item);
-    });
-  } catch (error) {
-    statusEl.textContent = "OFFLINE";
-    statusEl.style.color = "#ff8b9a";
-    versionEl.textContent = "ไม่สามารถเชื่อมต่อ API ได้";
-    countEl.textContent = "--";
-    productsEl.textContent = "โหลดรายการสินค้าไม่สำเร็จ";
-    console.error(error);
-  }
+    const response = await fetch('/api/products'); const data = await response.json();
+    if (!response.ok || !data.success) throw new Error('โหลดสินค้าไม่สำเร็จ');
+    grid.innerHTML = data.products.map((product, index) => `<article class="product-card ${index === 1 ? 'featured' : ''}"><div class="product-top"><span class="product-label">${escapeHtml(product.tag || (index ? 'BEST VALUE' : 'POPULAR'))}</span><span class="product-symbol">${index ? '✧' : '✦'}</span></div><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.description)}</p><div class="price"><strong>฿${Number(product.price).toLocaleString('th-TH')}</strong><small>/ package</small></div><ul>${(product.features || []).map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul><a class="btn ${index === 1 ? 'btn-primary' : 'btn-outline'} product-cta" href="/register">สมัครเพื่อใช้งาน</a></article>`).join('');
+  } catch (error) { toast(error.message); }
 }
-
-loadDashboard();
+async function loadUser() {
+  try {
+    const response = await fetch('/api/auth/me'); const data = await response.json();
+    if (data.authenticated && data.user) {
+      $('#guest-actions')?.classList.add('hidden'); $('#user-actions')?.classList.remove('hidden');
+      $('#nav-username').textContent = data.user.username;
+      $('#hero-register')?.classList.add('hidden');
+      $('#bottom-title').textContent = `ยินดีต้อนรับ ${data.user.username}`;
+      $('#bottom-description').textContent = 'คุณเข้าสู่ระบบแล้ว สามารถเลือกดูแพ็กเกจด้านบนได้เลย';
+      const action = $('#bottom-action'); action.textContent = 'เลือกดูสินค้า →'; action.href = '#products';
+      document.querySelectorAll('.product-cta').forEach(link => { link.textContent = 'ดูรายละเอียดแพ็กเกจ'; link.href = '#products'; });
+    }
+  } catch (_) { /* Catalog remains visible even if auth status is temporarily unavailable. */ }
+}
+$('#logout-button')?.addEventListener('click', async () => {
+  try { await fetch('/api/auth/logout', { method: 'POST' }); location.href = '/'; }
+  catch (_) { toast('ออกจากระบบไม่สำเร็จ กรุณาลองอีกครั้ง'); }
+});
+$('#year') && ($('#year').textContent = new Date().getFullYear());
+loadProducts(); loadUser();

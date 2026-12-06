@@ -1,29 +1,30 @@
-# OLLIE WEB — Blue Glass UI
+# OLLIE WEB — Blue Glass UI + Authentication
 
-เว็บไซต์ตัวอย่างธีม Blue Blur / Glassmorphism พร้อม Express API
+## Features
+- Public product catalog: Premium (฿199) and VIP (฿399) are visible before and after login.
+- Login and registration pages using the same Kanit font and blue glassmorphism theme.
+- PostgreSQL user storage, bcrypt password hashing, JWT in an HttpOnly cookie.
+- Username/email login, unique username/email, logout, and `/api/auth/me`.
+- Product catalog endpoint `/api/products`; health endpoint `/api/status`.
 
-## โครงสร้าง
-- `server.js` — Backend API
-- `public/index.html` — หน้า Dashboard
-- `public/style.css` — ธีม Blue Glass แบบ Responsive
-- `public/app.js` — ดึงข้อมูลจาก API
-- `package.json` — dependencies และคำสั่งเริ่มระบบ
+## Render setup
+Create a PostgreSQL database and set these Environment Variables on the `ollie-web` Web Service:
+- `DATABASE_URL`: Render Internal Database URL
+- `JWT_SECRET`: a long random secret (at least 32 characters)
 
-## รันใน Replit
-1. สร้างโปรเจกต์ Node.js
-2. อัปโหลดไฟล์ ZIP และแตกไฟล์ หรือคัดลอกไฟล์ตามโครงสร้าง
-3. ติดตั้ง dependencies ด้วย `npm install`
-4. กด Run หรือใช้ `npm start`
-5. เปิด `/` เพื่อดูหน้าเว็บ
-6. ทดสอบ `/api/status` และ `/api/products`
+Keep the existing Render Start Command as `npm start` (or leave it blank if Render uses the package start script). Node version 18+ is recommended.
 
-## รันบนเครื่องที่มี Node.js
-```bash
-npm install
-npm start
-```
+After replacing the project files, commit/push and deploy. The server creates the `users` table automatically on startup.
 
-เซิร์ฟเวอร์ใช้ `process.env.PORT` และ bind ที่ `0.0.0.0` เพื่อให้แพลตฟอร์มโฮสต์เข้าถึงได้
+## Routes
+- `/` — public store and product catalog
+- `/login` — login
+- `/register` — registration
+- `/api/status` — API status
+- `/api/products` — public product list
+- `/api/auth/register` — POST `{ "username", "email", "password" }`
+- `/api/auth/login` — POST `{ "identifier", "password" }`
+- `/api/auth/me` — current session
+- `/api/auth/logout` — POST to clear session cookie
 
-## หมายเหตุ
-ข้อมูลสินค้าเป็นข้อมูลตัวอย่าง ยังไม่ได้เชื่อมฐานข้อมูลหรือระบบชำระเงิน
+Passwords are never stored as plain text. Do not commit `.env` files or database credentials.

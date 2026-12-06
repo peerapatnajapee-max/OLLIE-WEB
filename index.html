@@ -1,94 +1,22 @@
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070d1c">
-  <title>OLLIE WEB — Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1c"><title>OLLIE WEB — Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">O</span><span>OLLIE<span class="brand-light">WEB</span><small>PREMIUM DIGITAL STORE</small></span></a>
+    <nav class="nav"><a class="nav-link active" href="/">หน้าร้าน</a><span id="guest-actions" class="nav-actions"><a class="btn btn-ghost btn-small" href="/login">เข้าสู่ระบบ</a><a class="btn btn-primary btn-small" href="/register">สมัครสมาชิก</a></span><span id="user-actions" class="nav-actions hidden"><span class="user-chip"><i class="online-dot"></i><span id="nav-username">สมาชิก</span></span><button id="logout-button" class="btn btn-ghost btn-small" type="button">ออกจากระบบ</button></span></nav>
+  </header>
   <main class="container">
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="OLLIE WEB home">
-        <span class="brand-mark">O</span>
-        <span>OLLIE<span class="brand-light">WEB</span></span>
-      </a>
-      <span class="top-label"><span class="live-dot"></span> SYSTEM ONLINE</span>
-    </header>
-
-    <section class="hero">
-      <div class="eyebrow">CONTROL CENTER <span> / </span> OVERVIEW</div>
-      <h1>Welcome to <span>OLLIE WEB</span></h1>
-      <p class="hero-copy">จัดการเว็บไซต์และตรวจสอบสถานะ API ได้จากที่เดียว</p>
-    </section>
-
-    <section class="stats-grid" aria-label="System overview">
-      <article class="glass-card status-card">
-        <div class="card-top">
-          <span class="card-label">SERVER STATUS</span>
-          <span class="icon-chip">⌁</span>
-        </div>
-        <div class="status-line"><span class="status-indicator"></span><strong id="status">กำลังตรวจสอบ...</strong></div>
-        <p class="card-note" id="version">กำลังโหลดข้อมูลเซิร์ฟเวอร์</p>
-      </article>
-
-      <article class="glass-card">
-        <div class="card-top">
-          <span class="card-label">API ENDPOINTS</span>
-          <span class="icon-chip">⌘</span>
-        </div>
-        <div class="metric">02</div>
-        <p class="card-note">พร้อมทดสอบการเชื่อมต่อ</p>
-      </article>
-
-      <article class="glass-card">
-        <div class="card-top">
-          <span class="card-label">PRODUCTS</span>
-          <span class="icon-chip">◇</span>
-        </div>
-        <div class="metric" id="product-count">--</div>
-        <p class="card-note">รายการสินค้าตัวอย่างใน API</p>
-      </article>
-    </section>
-
-    <section class="content-grid">
-      <article class="glass-card products-card">
-        <div class="section-heading">
-          <div>
-            <div class="card-label">CATALOG</div>
-            <h2>แพ็กเกจสินค้า</h2>
-          </div>
-          <span class="soft-tag">LIVE DATA</span>
-        </div>
-        <div id="products" class="products-list">
-          <div class="skeleton"></div>
-          <div class="skeleton"></div>
-        </div>
-      </article>
-
-      <article class="glass-card api-card">
-        <div class="card-label">DEVELOPER TOOLS</div>
-        <h2>API Quick Access</h2>
-        <p class="card-note">ลองเปิด Endpoint เพื่อดูข้อมูล JSON ที่เซิร์ฟเวอร์ส่งกลับมา</p>
-        <a class="api-link" href="/api/status" target="_blank" rel="noreferrer">
-          <span><b class="method">GET</b> /api/status</span><span>↗</span>
-        </a>
-        <a class="api-link" href="/api/products" target="_blank" rel="noreferrer">
-          <span><b class="method">GET</b> /api/products</span><span>↗</span>
-        </a>
-      </article>
-    </section>
-
-    <footer>OLLIE WEB <span>•</span> BLUE GLASS UI <span>•</span> <span id="year"></span></footer>
-  </main>
-
-  <script src="/app.js"></script>
-</body>
-</html>
+    <section class="hero"><div class="hero-copy"><div class="eyebrow"><i class="online-dot"></i> ALL SYSTEMS OPERATIONAL</div><h1>ยินดีต้อนรับสู่<br><span>OLLIE WEB</span></h1><p>เลือกแพ็กเกจที่เหมาะกับคุณ ใช้งานง่าย พร้อมระบบสมาชิกและบริการออนไลน์</p><div class="hero-actions"><a class="btn btn-primary" href="#products">เลือกดูสินค้า <span>↗</span></a><a class="btn btn-ghost" href="/register" id="hero-register">เริ่มต้นใช้งาน</a></div><div class="hero-meta"><span><i class="online-dot"></i> เว็บไซต์ออนไลน์</span><span>•</span><span>ปลอดภัยและใช้งานง่าย</span></div></div><div class="hero-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-core"><span class="core-glow"></span><strong>O</strong><small>OLLIE WEB</small></div><div class="float-card float-card-top"><span class="mini-icon">✦</span><span><b>Premium Service</b><small>Digital experience</small></span></div><div class="float-card float-card-bottom"><i class="online-dot"></i><span><b>ระบบออนไลน์</b><small>พร้อมให้บริการ</small></span></div></div></section>
+    <section class="section-heading" id="products"><div><div class="eyebrow">OUR PACKAGES</div><h2>เลือกแพ็กเกจของคุณ</h2><p>สินค้าพร้อมแสดงให้ผู้เข้าชมทุกคน แม้ยังไม่ได้เข้าสู่ระบบ</p></div><span class="catalog-status"><i class="online-dot"></i> LIVE CATALOG</span></section>
+    <div id="product-grid" class="product-grid"><article class="product-card"><div class="product-top"><span class="product-label">POPULAR</span><span class="product-symbol">✦</span></div><h3>Premium</h3><p>แพ็กเกจเริ่มต้น</p><div class="price"><strong>฿199</strong><small>/ package</small></div><ul><li>เข้าถึงแพ็กเกจ Premium</li><li>อัปเดตตามรอบบริการ</li><li>รองรับการใช้งานออนไลน์</li></ul><a class="btn btn-outline product-cta" href="/register">สมัครเพื่อใช้งาน</a></article><article class="product-card featured"><div class="product-top"><span class="product-label">BEST VALUE</span><span class="product-symbol">✧</span></div><h3>VIP</h3><p>แพ็กเกจเต็มรูปแบบ</p><div class="price"><strong>฿399</strong><small>/ package</small></div><ul><li>สิทธิ์ใช้งานแพ็กเกจ VIP</li><li>ฟีเจอร์ครบถ้วน</li><li>รองรับการใช้งานออนไลน์</li></ul><a class="btn btn-primary product-cta" href="/register">สมัครเพื่อใช้งาน</a></article></div>
+    <section class="bottom-banner"><div><div class="eyebrow">OLLIE WEB ACCOUNT</div><h2 id="bottom-title">สมัครสมาชิกเพื่อเริ่มต้นใช้งาน</h2><p id="bottom-description">สร้างบัญชีฟรี แล้วเลือกแพ็กเกจที่ต้องการได้ทันที</p></div><a class="btn btn-primary" id="bottom-action" href="/register">สร้างบัญชี <span>→</span></a></section>
+    <footer><span>© <span id="year"></span> OLLIE WEB</span><span><i class="online-dot"></i> All systems online</span></footer>
+  </main><div id="toast" class="toast" role="status"></div><script src="/app.js" defer></script>
+</body></html>
