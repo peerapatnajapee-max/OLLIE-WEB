@@ -41,6 +41,10 @@ app.get("/login", (req, res) => {
   res.sendFile(__dirname + "/login.html");
 });
 
+app.get("/register", (req, res) => {
+  res.sendFile(__dirname + "/register.html");
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`OLLIE WEB running on port ${PORT}`);
 });
