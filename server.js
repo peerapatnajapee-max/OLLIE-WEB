@@ -36,6 +36,11 @@ app.get("/app.js", (req, res) => {
 app.get("/style.css", (req, res) => {
   res.sendFile(path.join(__dirname, "style.css"));
 });
+
+app.get("/login", (req, res) => {
+  res.sendFile(__dirname + "/login.html");
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`OLLIE WEB running on port ${PORT}`);
 });
