@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLLIE | Register</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ padding:20px;font-family:Arial,sans-serif;color:white;
+ background:radial-gradient(ellipse at 50% 20%,#142b50,transparent 55%),linear-gradient(135deg,#070D1C,#091426,#070D1C)
+}
+.container{
+ width:100%;max-width:420px;padding:35px 30px;
+ background:rgba(15,29,51,.85);border:1px solid rgba(99,217,255,.2);
+ border-radius:20px;backdrop-filter:blur(20px);
+ box-shadow:0 0 45px rgba(57,140,255,.12)
+}
+.logo{text-align:center;margin-bottom:25px}
+.logo h1{font-size:35px;letter-spacing:5px;color:#63D9FF;text-shadow:0 0 20px #2674E866}
+.logo p{font-size:11px;color:#91A5C4;letter-spacing:2px;margin-top:8px}
+h2{font-size:23px;margin-bottom:8px}
+.sub{font-size:13px;color:#91A5C4;margin-bottom:25px}
+label{display:block;font-size:13px;color:#B8C9E0;margin-bottom:8px}
+input{
+ width:100%;padding:13px;margin-bottom:17px;color:white;
+ background:#0A1629;border:1px solid #263C5B;border-radius:9px;outline:none
+}
+input:focus{border-color:#398CFF;box-shadow:0 0 12px #398CFF33}
+button{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ color:white;font-weight:bold;cursor:pointer;
+ background:linear-gradient(90deg,#2674E8,#398CFF,#63D9FF)
+}
+button:hover{filter:brightness(1.15)}
+#message{text-align:center;font-size:12px;color:#63D9FF;margin-top:15px;min-height:15px}
+.bottom{text-align:center;color:#91A5C4;font-size:13px;margin-top:22px}
+a{color:#63D9FF;text-decoration:none}
+a:hover{text-decoration:underline}
+.footer{text-align:center;color:#627895;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="logo">
+  <h1>OLLIE</h1>
+  <p>DEVELOPER CONTROL HUB</p>
+ </div>
+
+ <h2>Create Account</h2>
+ <p class="sub">Register to access OLLIE dashboard</p>
+
+ <form id="registerForm">
+  <label>Username</label>
+  <input id="username" type="text" placeholder="Create username" minlength="3" required autocomplete="username">
+
+  <label>Email</label>
+  <input id="email" type="email" placeholder="Enter your email" required autocomplete="email">
+
+  <label>Password</label>
+  <input id="password" type="password" placeholder="Create password" minlength="8" required autocomplete="new-password">
+
+  <label>Confirm Password</label>
+  <input id="confirmPassword" type="password" placeholder="Confirm password" required autocomplete="new-password">
+
+  <button type="submit">CREATE ACCOUNT</button>
+  <div id="message"></div>
+ </form>
+
+ <div class="bottom">
+  Already have an account? <a href="/login">Sign In</a>
+ </div>
+ <div class="footer">OLLIE SYSTEM © 2026</div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ const username=document.getElementById("username").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const confirm=document.getElementById("confirmPassword").value;
+ const message=document.getElementById("message");
+
+ if(password!==confirm){
+  message.textContent="Passwords do not match!";
+  return;
+ }
+
+ message.textContent="Registration API is not connected yet.";
+});
+</script>
+</body>
+</html>
