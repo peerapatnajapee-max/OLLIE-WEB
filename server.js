@@ -25,7 +25,17 @@ app.get("/api/products", (_req, res) => {
     ]
   });
 });
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
+app.get("/app.js", (req, res) => {
+  res.sendFile(path.join(__dirname, "app.js"));
+});
+
+app.get("/style.css", (req, res) => {
+  res.sendFile(path.join(__dirname, "style.css"));
+});
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`OLLIE WEB running on port ${PORT}`);
 });
