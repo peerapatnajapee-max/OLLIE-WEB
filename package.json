@@ -1,0 +1,8 @@
+{
+  "name": "ollie-web-blue-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blue glassmorphism website and Express API starter",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^5.1.0" }
+}
